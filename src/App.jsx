@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router'
+import { HashRouter, Routes, Route, Navigate } from 'react-router'
 
 import { StoreProvider } from './context/StoreContext'
 import { StoreTemplate } from './templates/store'
@@ -11,7 +11,7 @@ import { AdminSettingsPage } from './pages/admin-settings'
 export function App () {
   return (
     <StoreProvider>
-      <BrowserRouter>
+      <HashRouter>
         <Routes>
           {/* Área do Cliente */}
           <Route element={<StoreTemplate />}>
@@ -27,7 +27,7 @@ export function App () {
 
           <Route path='*' element={<Navigate to='/' replace />} />
         </Routes>
-      </BrowserRouter>
+      </HashRouter>
     </StoreProvider>
   )
 }
